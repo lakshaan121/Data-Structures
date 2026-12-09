@@ -1,26 +1,24 @@
 class Solution:
     def checkIfPrerequisite(self, numCourses: int, prerequisites: list[list[int]], queries: list[list[int]]) -> list[bool]:
-        result=[]
-        matrix= [[False] * numCourses for _ in range(numCourses)]
-        
-        adj=[[] for _ in range(numCourses)]
+        adj=[[]for _ in range(numCourses)]
+        i=0
         for a,b in prerequisites:
             adj[a].append(b)
-        def dfs(node,find):
-            self.visited.add(node)
-            if node==find:
+        self.visited=set()
+        matrix=[]
+        def dfs(node,target):
+            if node==target:
                 return True
-            
+            self.visited.add(node)
             for neighbour in adj[node]:
-                if neighbour not in self.visited: 
-                    if dfs(neighbour,find):
+                if neighbour not in self.visited:
+                    if dfs(neighbour,target):
                         return True
             return False
         for a,b in queries:
-            self.visited=set()
             if dfs(a,b):
-                result.append(True)
+                matrix.append(True)
             else:
-                result.append(False)
-        return result
-        
+                matrix.append(False)
+            self.visited=set()
+        return matrix
